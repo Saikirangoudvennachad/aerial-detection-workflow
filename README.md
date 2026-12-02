@@ -1,5 +1,8 @@
 # Aerial Object Detection & Workflow POC
 
+[![tests](https://github.com/Saikirangoudvennachad/aerial-detection-workflow/actions/workflows/tests.yml/badge.svg)](https://github.com/Saikirangoudvennachad/aerial-detection-workflow/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Stack:** Python 3.11+, Roboflow `inference` / `supervision`, OpenCV, Pydantic, Pytest
 
 ## Problem
@@ -116,3 +119,7 @@ CLI flags (`--backend`, `--device`, `--output-dir`, `--no-preview`) override the
 - Tile a large orthomosaic, then use `offset_x` / `offset_y` to merge and NMS detections in mosaic coordinates
 - Run the runner as a queue worker (Celery / Azure Functions) so the API only enqueues jobs and reads results
 - Add georeferencing (pixel → lat/lon) from GeoTIFF metadata
+
+## License
+
+[MIT](LICENSE)
