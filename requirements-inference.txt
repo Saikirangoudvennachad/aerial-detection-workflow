@@ -1,0 +1,3 @@
+# Live Roboflow inference (heavy; not needed for tests or --backend mock)
+-r requirements.txt
+inference>=0.29

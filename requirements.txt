@@ -1,0 +1,6 @@
+numpy>=1.26
+opencv-python-headless>=4.9
+supervision>=0.25
+pydantic>=2.6
+PyYAML>=6.0
+pytest>=8.0

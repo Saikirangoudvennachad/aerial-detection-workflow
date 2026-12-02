@@ -1,0 +1,24 @@
+# Aerial detection workflow configuration.
+# Swap model_id for your own Roboflow aerial model (e.g. "my-workspace/aerial-vehicles/3").
+
+model:
+  model_id: "yolov8n-640"      # Roboflow model alias or "<project>/<version>"
+  model_version: "1"           # recorded in every output record
+  backend: "roboflow"          # "roboflow" (live inference) or "mock" (offline smoke test)
+
+device: "auto"                 # "auto" | "cpu" | "cuda"
+
+postprocess:
+  confidence_threshold: 0.40   # default gate for any class without an override
+  class_thresholds:            # per-class overrides
+    car: 0.50
+    truck: 0.45
+    boat: 0.35
+  allowed_classes: []          # empty = keep every class
+  nms:
+    iou_threshold: 0.50
+    class_agnostic: false      # true = suppress overlaps across classes too
+
+output:
+  dir: "outputs"
+  save_preview: true
