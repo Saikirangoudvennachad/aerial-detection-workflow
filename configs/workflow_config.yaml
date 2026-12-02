@@ -1,9 +1,11 @@
 # Aerial detection workflow configuration.
-# Swap model_id for your own Roboflow aerial model (e.g. "my-workspace/aerial-vehicles/3").
+# model_id is a public Roboflow Universe model (Aerial Traffic Detection, v8).
+# Swap it for your own trained model ("<project>/<version>") when you have one.
+# The API key is read from the ROBOFLOW_API_KEY environment variable or a local .env file (never committed).
 
 model:
-  model_id: "yolov8n-640"      # Roboflow model alias or "<project>/<version>"
-  model_version: "1"           # recorded in every output record
+  model_id: "aerial-traffic-detection/8"   # Roboflow "<project>/<version>"
+  model_version: "8"           # recorded in every output record
   backend: "roboflow"          # "roboflow" (live inference) or "mock" (offline smoke test)
 
 device: "auto"                 # "auto" | "cpu" | "cuda"
@@ -11,10 +13,16 @@ device: "auto"                 # "auto" | "cpu" | "cuda"
 postprocess:
   confidence_threshold: 0.40   # default gate for any class without an override
   class_thresholds:            # per-class overrides
-    car: 0.50
-    truck: 0.45
-    boat: 0.35
-  allowed_classes: []          # empty = keep every class
+    car: 0.35                  # cars are the most reliable class at ~13 cm/px
+    bus: 0.50                  # large classes produce rooftop false positives
+    truck: 0.50
+  allowed_classes:             # drop pedestrian / two-wheeler / uncertain: unreliable at this resolution
+    - car
+    - van
+    - minibus
+    - truck
+    - bus
+    - trailer vehicle
   nms:
     iou_threshold: 0.50
     class_agnostic: false      # true = suppress overlaps across classes too
